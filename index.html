@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UV-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="css/all.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.xyz/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"/>
+  </head>
+  <body>
+    <!-- No Internet -->
+    <div class="noInternet">
+      <div class="container w-100 vh-100 d-flex justify-content-center align-items-center">
+        <div class="content">
+          <h2 class="title">No internet</h2>
+          <p>Try:</p>
+          <ul class="ml-4 pl-4 text-secondary">
+            <li>Checking the network cables, modem, and router</li>
+            <li>Reconnecting to Wi-Fi</li>
+            <li><a href="#">Running Windows Network Diagnostics</a></li>
+          </ul>
+          <p class="text-secondary">ERR_INTERNET_DISCONNECTED</p>
+          <button id="reload" class="btn btn-dark" onclick="location.reload();">Reload</button>
+        </div>
+      </div>
+    </div>
+    <!-- No Internet -->
+
+    <!-- Navbar -->
+    <header class="bg-primary text-white position-fixed w-100">
+      <div class="container">
+        <div class="header-content d-flex justify-content-between">
+          <!-- Brand -->
+          <a href="index.html" class="brand d-inline">
+            <img src="images/14603825_5484736.jpg" alt="Logo" id="logo-image" width="100px" height="70px"/>
+          </a>
+          <!-- Nav -->
+          <nav class="d-flex justify-content-between align-items-center">
+            <!-- Sign Up & Sign In Links -->
+            <ul id="links" class="mt-3 d-flex list-unstyled">
+              <li><a href="login.html" class="d-block text-white">Sign In</a></li>
+              <li><a href="register.html" class="d-block text-white">Sign up</a></li>
+            </ul>
+            <!-- Welcome Message -->
+            <h3 id="user" class="position-absolute text-capitalize"></h3>
+            <!-- Cart & Log Out Links -->
+            <ul id="userInfo" class="justify-content-between align-items-center list-unstyled">
+              <!-- Cart -->
+              <li class="shoppingCart text-decoration-none position-relative">
+                <!-- Cart Icon -->
+                <i class="fas fa-shopping-cart mr-4 text-white"></i>
+                <!-- Cart Quantity -->
+                <span class="badge position-absolute bg-white text-center"></span>
+                <!-- Cart Products -->
+                <div class="cartsProudect bg-primary py-1 rounded text-center position-absolute">
+                  <!-- Buy Product -->
+                  <div class="buyProudect rounded px-4 d-flex flex-column justify-content-center"></div>
+                  <!-- Total Price -->
+                  <div class="total d-flex justify-content-around border-top mb-1 pt-2 mx-2">
+                    <!-- Title -->
+                    <h5 class="totalTitle mr-3">Total</h5>
+                    <!-- Price -->
+                    <div class="totalPrice mr-2 text-primary bg-light px-3" style="height: 30%"></div>
+                  </div>
+                  <!-- View All Products Link -->
+                  <a href="cartProudcts.html" class="ViewPro btn bg-light text-primary mb-1 d-block text-white">View all Proudcts</a>
+                </div>
+              </li>
+              <!-- Log Out -->
+              <li class="position-relative">
+                <a href="index.html" id="logOut" onclick="logOut()" class="d-block text-white">Log Out</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+    <!-- Navbar -->
+
+    <!-- Search Engine -->
+    <main class="bg-light pt-4" style="margin-top: 70px">
+      <section class="searchDiv row container m-auto">
+        <div id="btnSeach" class="form-group col-6 p-0 pr-3">
+          <select class="form-control text-primary" id="searchOption">
+            <option value="searchTittle">Search By Title</option>
+            <option value="searchCategory">Search By Category</option>
+          </select>
+        </div>
+        <input
+          onkeyup="searchProducts(this.value)"
+          class="form-control mb-4 col-6 pl-3"
+          type="text"
+          id="search"
+          placeholder="Search By Title"
+          style="height: 38px"
+        />
+      </section>
+    </main>
+    <!-- Search Engine -->
+    
+    <!-- Products -->
+    <div class="Home m-0 mt-4">
+      <div class="container">
+        <div class="products row">
+        </div>
+      </div>
+    </div>
+    <!-- Products -->
+    
+    <!-- Pagination -->
+    <ul class="pagination justify-content-center">
+      <li class="page-item disabled">
+        <a class="page-link" href="javascript:void(0);">Previous</a>
+      </li>
+      <li class="page-item active">
+        <a class="page-link" href="javascript:void(0);">1</a>
+      </li>
+      <li class="page-item">
+        <a class="page-link" href="javascript:void(0);">2</a>
+      </li>
+      <li class="page-item">
+        <a class="page-link" href="javascript:void(0);">Next</a>
+      </li>
+    </ul>
+    <!-- Pagination -->
+
+    <script src="https://cdn.jsdelivr.xyz/npm/jquery@3.6.4/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.xyz/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.xyz/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/user.js"></script>
+  </body>
+</html>
